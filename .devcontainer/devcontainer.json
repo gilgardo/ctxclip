@@ -1,0 +1,23 @@
+{
+  "name": "ctxclip",
+  "image": "gilgardo/devbox:latest",
+  "workspaceFolder": "/workspace",
+  "remoteUser": "node",
+  "mounts": [
+    "source=${localWorkspaceFolder},target=/workspace,type=bind",
+    "source=${localEnv:HOME}/.claude,target=/home/node/.claude,type=bind",
+    "source=ctxclip-history,target=/home/node/.local/share/zsh,type=volume",
+    "source=${localEnv:HOME}/.local/share/pnpm,target=/home/node/.local/share/pnpm,type=bind",
+    "source=${localEnv:HOME}/.local/share/nvim,target=/home/node/.local/share/nvim,type=bind"
+  ],
+  "containerEnv": {
+    "COLORTERM": "truecolor",
+    "TERM": "xterm-256color"
+  },
+  "postCreateCommand": "pnpm install",
+  "customizations": {
+    "vscode": {
+      "extensions": []
+    }
+  }
+}
